@@ -1,0 +1,782 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,txfonts,needspace,indentfirst}
+\usepackage[a4paper,textwidth=15cm,textheight=24cm,centering,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,linktoc=all,hyperfootnotes=false]{hyperref}
+\setcounter{tocdepth}{2}
+\pagestyle{myheadings}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\obs}{\mathcal C}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\hypersetup{pdftitle={Interpolation on displaced critical lattice crosses for the Klein-Gordon equation}}
+\title{Interpolation on displaced critical lattice crosses\\[2pt]
+for the Klein--Gordon equation}
+\makeatletter
+\renewcommand{\@maketitle}{%
+\begin{center}
+\begin{minipage}{14cm}\centering
+{\Large\bfseries\@title\par}
+\end{minipage}\par
+\medskip
+{\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
+\end{center}}
+\makeatother
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\hypersetup{pdfauthor={Ziming Wang}}
+\markboth{\normalfont\footnotesize\scshape Ziming Wang}
+{\normalfont\footnotesize\scshape Interpolation on displaced lattice crosses}
+\begin{document}
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{2020 \textit{Mathematics Subject Classification}. Primary 42A65. Secondary 42A38, 35L15, 37E05, 11F27.\newline
+\textit{Key words and phrases.} Hyperbolic Fourier series, Klein--Gordon equation, interpolation, theta functions.}
+\endgroup
+\begin{abstract}
+We give a necessary and sufficient convergence test for interpolation by
+Klein--Gordon solutions with integrable spectral densities on a critical lattice
+cross with independently translated arms. This addresses the question of
+Hedenmalm and Montes-Rodr\'iguez \cite[Section~4.4]{HM3}.
+For data summable with weight $\log^2(2+|n|)$, unequal shifts allow all data.
+Equal nonzero shifts impose one linear condition given by a theta product, while
+zero shifts require agreement at the origin. Finite compatible data have smooth
+densities on the compactified line. We give a rank criterion for finite changes
+of a critical cross and prove that finite deletions preserve uniqueness below
+the critical spacing product.
+\end{abstract}
+\begingroup
+\small
+\setlength{\baselineskip}{11.6pt}
+\tableofcontents
+\endgroup
+
+\section{Introduction}
+\subsection{Background and motivation}
+For $f\in L^1(\R)$ let
+$$
+ \U f(x,y)=\int_{\R} e^{i(xt+y/t)}f(t)\,dt .
+$$
+Dominated convergence gives continuity. Pairing with a compactly supported
+smooth test function and integrating by parts for each $t\ne0$ shows that
+$u=\U f$ solves $u_{xy}+u=0$ in distributions. We study the sampling map
+\begin{equation}\label{data}
+ (\Sa_a f)_{1,n}=\U f(\pi(n+a_1),0),\quad
+ (\Sa_a f)_{2,n}=\U f(0,\pi(n+a_2)),\quad n\in\Z .
+\end{equation}
+Reindexing reduces $a=(a_1,a_2)$ to $[0,1)^2$.
+The two copies of the origin are retained when $a=(0,0)$.
+
+The uniqueness problem for the hyperbola and a lattice cross originates in
+Hedenmalm and Montes-Rodr\'iguez \cite{HM}. The interpolation question
+in \cite[Section~4.4]{HM3} asks for the prescription of both sequences in
+\eqref{data} within this $L^1$ class. It already appears in the five-author version
+\cite[pp.~25--26]{Five}. We use the coordinates of the sampling equations
+and the kernel in \cite[(4.1.3)]{HM3}. The reciprocal exponential in the last
+display of their Section~4.4 has the opposite sign. For that convention one
+replaces $n+a_2$ by $-n-a_2$ and reindexes. When $0<a_2<1$, this amounts
+to the index $-n-1$ and the shift $1-a_2$.
+
+Injectivity for all shifts is \cite[Proposition~4.4.1]{HM3}. For the undisplaced
+cross, biorthogonal functions and interpolation estimates were obtained in
+\cite{HFS,HM3}. In particular \cite[Theorems~4.2.8 and 9.2.7]{HM3} give a
+cubic logarithmic weight and a cubic logarithmic $L^1$ bound. Hedenmalm
+\cite[Corollary~8.5.2, Proposition~8.5.3 and Section~8.6]{Skew}
+classifies the homogeneous full-cross expansions with polynomially bounded
+coefficients. His parameters are $(\omega_1,\omega_2)=(a_1,-a_2)$ after
+reversal of the reciprocal index. The homogeneous coefficient space has dimension
+one when $\omega_1+\omega_2=0$ and zero elsewhere. As explained in
+\cite[Section~2.6]{Skew}, transposition gives algebraic information about
+interpolation. To realize prescribed data by an $L^1$ density one must still prove
+integrability. In the argument below a singular term in the density survives
+precisely when two successive endpoint branches contribute with the same phase.
+We identify its coefficient by pairing the theta identity with smooth densities
+and control the remaining terms in $L^1$.
+
+\subsection{Main results}
+For two sequences $c=(c_{i,n})$ define
+$$
+ \|c\|_{\log^2}=\sum_{i=1}^2\sum_{n\in\Z}|c_{i,n}|\log^2(2+|n|).
+$$
+Let $\HH$ be the upper half-plane. For $\tau\in\HH$ write $q=e^{\pi i\tau}$,
+$\vartheta_2(\tau)=\sum_{m\in\Z}q^{(m+1/2)^2}$ and
+$\vartheta_4(\tau)=\sum_{m\in\Z}(-1)^m q^{m^2}$.
+For $0<\alpha<1$ define $b_j(\alpha)$ by
+\begin{equation}\label{thetaformal}
+ \vartheta_2(\tau)^{4\alpha}\vartheta_4(\tau)^{4(1-\alpha)}
+ =\sum_{j\ge0}(j+\alpha)b_j(\alpha) q^{j+\alpha}.
+\end{equation}
+The powers use logarithms real on the positive imaginary axis. Set
+\begin{equation}\label{cn}
+ d_j(\alpha)=b_j(\alpha)\quad(j\ge0),\quad
+ d_{-1-j}(\alpha)=-b_j(1-\alpha)\quad(j\ge0).
+\end{equation}
+
+\begin{theorem}\label{thrange}
+Suppose $\|c\|_{\log^2}<\infty$. The equation $\Sa_a f=c$ has a solution
+$f\in L^1(\R)$ precisely in the following cases.
+\begin{enumerate}
+\item If $a_1\ne a_2$, every such $c$ is admissible.
+\item If $a_1=a_2=\alpha\ne0$, the condition is
+\begin{equation}\label{compat}
+ \sum_{n\in\Z} d_n(\alpha)(c_{1,n}-c_{2,n})=0 .
+\end{equation}
+This is one nontrivial condition, and $d_n(\alpha)=O_\alpha(\log(2+|n|))$.
+\item If $a_1=a_2=0$, the condition is $c_{1,0}=c_{2,0}$.
+\end{enumerate}
+The solution is unique and satisfies $\|f\|_1\le C_a\|c\|_{\log^2}$.
+For admissible data supported on $|n|\le N$, $N\ge2$, let $E=\sum_{i,n}|c_{i,n}|$.
+Then $f$ has a smooth representative with
+\begin{equation}\label{point}
+ |f(t)|\le C_a NE/(1+t^2),\quad \|f\|_1\le C_a E\log^2(2+N).
+\end{equation}
+Moreover $t^{-2}f(1/t)$ extends smoothly across zero.
+\end{theorem}
+
+For unequal shifts this gives smooth cardinal densities on the entire infinite
+cross. For zero shifts \eqref{point} improves the logarithmic factors in
+\cite[Proposition~9.2.1 and Theorem~9.2.7]{HM3}. For equal nonzero shifts,
+a single prescribed nonzero sample at index $n$ is possible exactly when
+$d_n(\alpha)=0$. Section~\ref{arith} rules this out for rational and
+transcendental shifts.
+
+Theorem~\ref{alltest} below gives an exact range test for arbitrary pairs of
+sequences, without a summability assumption. It uses norm limits of explicit
+operators and local integrability tests at the two ends of an interval.
+Theorem~\ref{finite} deals with two translated lattices changed at finitely
+many points. It does not give a characterization for general separated sequences.
+
+\subsection{Organization}
+Section~\ref{induce} reduces the problem to a contraction on an interior
+interval. Section~\ref{range} gives the range test.
+Section~\ref{end} analyzes the endpoint singularities and the matching of
+derivatives for finite data. Section~\ref{theta} identifies the diagonal
+condition and finishes the proof of Theorem~\ref{thrange}.
+Section~\ref{edits} treats finite changes in the sampling set.
+
+\subsection{Notation}
+We use the following conventions.
+\begin{itemize}
+\item The norm of a pair of integrable functions is the sum of the two
+$L^1$ norms. For bounded functions we use the larger of the two supremum norms.
+\item We write $A\ll_a B$ or $A=O_a(B)$ for $|A|\le C_a B$.
+Constants may depend on the indicated shifts. No uniformity is asserted as
+an unequal pair of shifts approaches the diagonal.
+\item A smooth density on the compactified real line is a function $f$ smooth
+on $\R$ for which $t^{-2}f(1/t)$ extends smoothly across $t=0$.
+\end{itemize}
+
+\section{Inducing on an interior interval}\label{induce}
+\subsection{Periodization}
+Write $I=(-1,1)$, $C=(-1/2,1/2)$, $\bar i=3-i$,
+$\epsilon_1=1$, $\epsilon_2=-1$, $\zeta_i=e^{2\pi i a_i}$.
+Ignore partition endpoints until the smoothness argument. The involution
+$Jf(t)=t^{-2}f(1/t)$ preserves the $L^1$ norm. Write
+$u=(f,-Jf)|_I$. The inverse, with $\|f\|_1=\|u_1\|_1+\|u_2\|_1$, is
+\begin{equation}\label{recover}
+ f(t)=u_1(t)\ \ (|t|<1),\quad f(t)=-t^{-2}u_2(1/t)\ \ (|t|>1).
+\end{equation}
+Set
+\begin{equation}\label{fejer}
+ p_i^{(N)}(x)=\frac{\epsilon_i}{2}
+ \sum_{|n|\le N}\left(1-\frac{|n|}{N+1}\right)c_{i,n}e^{-\pi i(n+a_i)x}.
+\end{equation}
+Whenever these converge in $L^1(I)^2$, denote the limit by $p$. Then
+$\Sa_a f=c$ is equivalent to
+\begin{equation}\label{basic}
+ u=p+Tu,\quad (Tu)_i(x)=
+ \sum_{k\ne0}\frac{\zeta_i^k}{(x+2k)^2}u_{\bar i}\left(\frac1{x+2k}\right).
+\end{equation}
+Indeed for $h_1=f,h_2=Jf$ the twisted periodization
+$\epsilon_i\sum_k\zeta_i^kh_i(x+2k)$ converges absolutely in $L^1(I)$.
+After multiplication by $e^{\pi i a_i x}$ its coefficient at $e^{-\pi i nx}$
+equals $\epsilon_i c_{i,n}/2$ for the actual samples. Fej\'er convergence
+gives necessity of the norm limit and identifies it with the periodization.
+Separating the central term gives \eqref{basic}. Conversely the coefficients
+of the limit recover all the prescribed numbers by the same computation.
+
+\subsection{Separating the two endpoint branches}
+For $s=\operatorname{sgn}x$ write $D$ for the term $k=-s$ in \eqref{basic}
+and $B$ for the remaining terms, which only use values in $C$. With $R$ denoting
+restriction to $C$, we have $T=D+BR$. Set $d=1-|x|$ and
+$$
+ x_m=(-1)^m s\left(1-\frac d{1+md}\right),\quad w_m=(1+md)^{-2},\quad
+ i_m=\begin{cases}i&m\text{ even},\\\bar i&m\text{ odd}.\end{cases}
+$$
+A direct iteration gives
+\begin{equation}\label{Dpower}
+ (D^m h)_i(x)=\rho_{i,s,m} w_m h_{i_m}(x_m),\quad
+ \rho_{i,s,m}=\prod_{\ell=0}^{m-1}\zeta_{i_\ell}^{-(-1)^\ell s}.
+\end{equation}
+The Jacobian is $w_m$. In particular $\|D^m h\|_1$ is the $L^1$ mass of $h$
+on $1-|y|<1/(m+1)$, and tends to zero for $h\in L^1(I)^2$.
+For $x\in C$ the images at time $m$ are the layers
+$1/(m+2)<1-|y|<1/(m+1)$. Define
+$$
+ K h=\sum_{m\ge0}D^m h,\quad H=RK,\quad L=HB .
+$$
+The series for $Hh$ converges absolutely in $L^1(C)^2$ by disjointness of
+the layers. For $Kh$ it converges absolutely on each $I_r=(-r,r)$, $r<1$,
+in the $L^1$ norm, since the corresponding images have bounded overlap by
+$1/(1-|x_m|)=m+1/d$. Also $\|Bg\|_1\le\|g\|_1$, by partitioning $C$ into
+the images of its inverse branches with domain in $I$. Indeed, for $k=1$
+only $0<x<1$ is retained, giving $1/3<1/(x+2)<1/2$. The branches
+$k\ge2$ give the successive intervals $(1/(2k+1),1/(2k-1))$.
+Reflection gives the other half of $C$. With both phases one,
+$H$, $B$ and $L$ preserve the sum of the two integrals. In general $L$ is
+an $L^1$ contraction.
+
+Consequently \eqref{basic} is equivalent to
+\begin{equation}\label{indreduce}
+ (1-L)g=Hp,\quad V=K(p+Bg)\in L^1(I)^2 .
+\end{equation}
+Indeed, iteration of $D$ gives $g=Ru$, $V=u$ in one direction. In the other
+direction $RV=Hp+Lg=g$ and $V=p+Bg+DV$ locally. These identities give
+\eqref{basic} on $I$.
+
+\subsection{Decay on the interior interval}
+Let $w(x)=(1-x^2)^{-1}$, $W=(w,w)$, $W_C=RW$ and
+$\ell(g)=\int_C(g_1+g_2)$. A subscript zero denotes zero shifts. Telescoping
+$1/(z^2-1)=((z-1)^{-1}-(z+1)^{-1})/2$ gives
+\begin{equation}\label{invariance}
+ T_0W=W,\quad K_0B_0W_C=W,\quad L_0W_C=W_C,\quad \ell(W_C)=2\log3 .
+\end{equation}
+For the second identity iterate the first and use
+$w_m w(x_m)=O_d((1+m)^{-1})$. This is pointwise since $W$ is not integrable
+at the endpoints.
+
+\begin{lemma}\label{mix}
+For $a\ne(0,0)$ we have $L^j g\to0$ in $L^1(C)^2$ for every $g$ in that
+space. For $a=(0,0)$ the same holds on $\ell(g)=0$.
+On the corresponding spaces of functions Lipschitz on each closed half
+of $C$, with separate values at zero, there exist $A<\infty$, $0<\kappa<1$
+such that
+\begin{equation}\label{gap}
+ \|L^j g\|_{\Lip}\le A\kappa^j\|g\|_{\Lip}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the maximum of the supremum norms plus the maximum of the Lipschitz
+seminorms over the four component halves. Conjugate by $w$, writing
+$P h=w^{-1}L(wh)$. Each argument has a state $(i,s)$ given by its component
+and half. The summands of $Ph$ are
+$$
+ p_{m,k}(x)\rho_{i,s,m}\zeta_{i_m}^k\,h_{\overline{i_m}}(y_{m,k}(x)),
+ \quad y_{m,k}=\frac1{x_m+2k},\quad
+ p_{m,k}=\frac{w(y_{m,k})w_m}{w(x)(x_m+2k)^2}
+$$
+for $m\ge0$, $k\ne0,-(-1)^m s$. Their positive weights sum to one by
+\eqref{invariance}. Each argument map has Lipschitz constant at most $1/4$
+since $|x_m+2k|\ge2$. The weights and their first derivatives are bounded
+by $C_1(1+m)^{-2}|k|^{-2}$, as $d\ge1/2$. Hence
+\begin{equation}\label{ly}
+ \|Ph\|_\infty\le\|h\|_\infty,\quad
+ [Ph]_{\Lip}\le\tfrac14[h]_{\Lip}+C_2\|h\|_\infty .
+\end{equation}
+
+Suppose $\|P^n h\|_\infty$ decreases to some $b>0$. By \eqref{ly} and
+Arzel\`a--Ascoli, a common subsequence gives uniform limits
+$P^{n_j-r}h\to h_{-r}$ for every fixed integer $r\ge0$.
+These limits have a common Lipschitz bound and norm $b$ in the supremum
+metric, and $Ph_{-r-1}=h_{-r}$. At a maximum of $|h_0|$ every phased
+term in the convex combination must have the same value after removing
+its positive weight. Taking $m=0$ and all large positive $k$ gives
+$$
+ \zeta_i^k(h_{-1})_{\bar i}(1/(x+2k))=(h_0)_i(x).
+$$
+The values of $h_{-1}$ on the left tend to a nonzero limit. Thus
+$\zeta_i=1$. At any of these child points the same argument gives
+$\zeta_{\bar i}=1$, excluding every nontrivial twist.
+
+If both phases are one and $\ell(wh)=0$, all the limits retain this
+zero integral. Starting at the maximum above, every descendant at level $r$
+has the same value $b_0$ for $h_{-r}$, where $|b_0|=b$. The full family
+of one-step images covers the four halves up to null sets, by the layer
+partition followed by the branches of $B$. This remains true at every depth
+since the maps are Lipschitz. Any state can reach any other in one step,
+by choosing the parity of $m$ and the sign of $k$. Every image of depth
+$r-1$ thus contains a level $r$ descendant of our fixed point, obtained
+by prepending a branch to its starting state. Those images have diameter
+at most $4^{1-r}/2$. The common Lipschitz bound gives
+$\|h_{-r}-b_0\|_\infty\to0$, a contradiction.
+
+The Lipschitz unit ball with the required integral restriction has compact
+closure in the supremum norm, with the same restrictions on its limits.
+The functions $h\mapsto\|P^n h\|_\infty$ on this compact set are continuous
+and decrease pointwise to zero, hence uniformly. Iterating \eqref{ly} gives
+$$
+ [P^{n+r}h]_{\Lip}\le4^{-r}[P^n h]_{\Lip}
+       +\tfrac43 C_2\|P^n h\|_\infty .
+$$
+On the unit ball $[P^nh]_{\Lip}\le1+4C_2/3$. Choose $r$ so that the first
+term is at most $1/4$, then $n$ so that
+$(1+4C_2/3)\|P^nh\|_\infty\le1/4$. Thus a fixed power contracts the
+Lipschitz norm by a factor at most $1/2$. Conjugation by $w$ and $1/w$ is
+bounded on the interior halves, which proves \eqref{gap}.
+Density and $L^1$ contraction give the full $L^1$ assertion, subtracting
+multiples of $W_C$ to maintain zero integral when necessary.
+\end{proof}
+
+
+\Needspace{7\baselineskip}
+\section{The range for arbitrary data}\label{range}
+\begin{theorem}\label{alltest}
+For any two sequences of complex numbers, perform the following tests in order.
+\begin{enumerate}
+\item Require convergence of \eqref{fejer} in $L^1(I)^2$ and take its limit $p$.
+\item Set $b=Hp$. If $a=(0,0)$, require $\ell(b)=0$. Require the limit
+\begin{equation}\label{gstar}
+ g_*=\lim_{N\to\infty}\sum_{j=0}^N L^j b
+ \quad\text{in }L^1(C)^2 .
+\end{equation}
+\item Form $V_*=K(p+Bg_*)$ by local convergence.
+If $a\ne(0,0)$, take $u=V_*$. If $a=(0,0)$, require the finite limit
+$$
+ c_*=-\lim_{r\uparrow1}\frac{\int_{I_r}(V_{*,1}+V_{*,2})}
+                                  {2\int_{I_r} w},
+ \quad u=V_*+c_*W .
+$$
+In both cases require $u\in L^1(I)^2$.
+\end{enumerate}
+The data belong to the range of $\Sa_a$ if and only if all tests succeed.
+In that event \eqref{recover} gives the unique density.
+\end{theorem}
+\begin{proof}
+If $(1-L)g=b$, the partial sums in \eqref{gstar} are $g-L^{N+1}g$.
+By Lemma~\ref{mix} their limit is $g$ for nonzero shifts as a pair.
+For zero shifts, preservation of the integral forces
+$\ell(b)=\int_I(p_1+p_2)=c_{1,0}-c_{2,0}=0$.
+The limit is then $g-\ell(g)W_C/\ell(W_C)$. Conversely convergence
+in \eqref{gstar} implies $(1-L)g_*=b$ by telescoping.
+The same lemma and \eqref{invariance} show that all solutions are $g_*$
+in the first case or $g_*+cW_C$ in the second. By \eqref{invariance}
+the corresponding extensions in the second case are $V_*+cW$.
+Since $\int_{I_r}w\to\infty$, at most one of these is integrable, and
+integrability forces $c=c_*$. Equation~\eqref{indreduce} finishes the proof.
+\end{proof}
+
+\section{Endpoint behavior and smoothness}\label{end}
+\subsection{The obstruction for finite data}
+Suppose first that the data have finite support. For zero shifts impose
+$c_{1,0}=c_{2,0}$. Then $p$ is given by the finite sum in \eqref{fejer}
+with the Fej\'er factors removed. In particular
+$p_i(1)=\zeta_i^{-1}p_i(-1)$ with equality also for all derivatives.
+The operator $H$ is bounded from piecewise Lipschitz pairs on $I$ to
+piecewise Lipschitz pairs on $C$, by \eqref{Dpower} and $d\ge1/2$ on $C$.
+The operator $B$ is bounded in the reverse direction by summable bounds
+on its branches and their derivatives. By \eqref{gap}, $g_*$ exists in
+the piecewise Lipschitz space. Set
+$$
+ F=p+Bg_*,\quad V_*=KF .
+$$
+At $x=1$ the arguments of $B$ are reciprocals of the odd integers other
+than $\pm1$. The same arguments occur at $x=-1$ upon replacing $k$ by
+$k+1$. Hence
+\begin{equation}\label{twist}
+ F_i(1)=\zeta_i^{-1} F_i(-1).
+\end{equation}
+
+Write $S=\|F\|_\infty$ and $D_1=[F]_{\Lip}$.
+By \eqref{Dpower}, $|(KF)_i(x)|\le 2S/d$.
+Replacing $F_{i_m}(x_m)$ by its value at the endpoint $(-1)^m s$ costs at most
+\begin{equation}\label{enderr}
+ D_1\sum_{m\ge0}d(1+md)^{-3}\le 2D_1 .
+\end{equation}
+The two-step phase ratio is $(\zeta_{\bar i}/\zeta_i)^s$. If $a_1\ne a_2$,
+summation by parts in each parity, using bounded geometric sums and
+monotonicity of $w_m$, gives $|(KF)_i(x)|\le C_a(S+D_1)$.
+
+If $a_1=a_2=\alpha$, write $\zeta=e^{2\pi i\alpha}$. The sums of the
+weights for each parity are $1/(2d)+O(1)$ by integral comparison.
+Using \eqref{twist} gives
+\begin{equation}\label{endexp}
+ (KF)_i(x)=\frac{\xi_s}{2d}\left(F_1(-1)+F_2(-1)\right)+O(S+D_1),
+ \quad \xi_-=1,\quad \xi_+=\zeta^{-1}.
+\end{equation}
+For $\alpha\ne0$ integrability is thus equivalent to
+\begin{equation}\label{obstruction}
+ \obs_\alpha(c)=F_1(-1)+F_2(-1)=0,\quad
+ F=p+B\sum_{j\ge0} L^jHp .
+\end{equation}
+For $\alpha=0$, adding $cW_C$ to the interior solution adds $cW$
+to the extension, and $w=1/(2d)+O(1)$. Taking $c=-F_1(-1)-F_2(-1)$
+always cancels the singular term. From now on use $g$ for the corrected
+interior solution in this case and for $g_*$ otherwise, and use $F=p+Bg$.
+When the two shifts agree and the data are admissible, the corrected
+endpoint sum is zero.
+
+\subsection{Bounds for finite data}
+In the notation of Theorem~\ref{thrange},
+$\|Hp\|_\infty\ll E$ and $\|Hp\|_{\Lip}\ll NE$.
+The conjugation in Lemma~\ref{mix} gives $\|L^jHp\|_\infty\ll E$.
+Combining this with \eqref{gap} gives
+$$
+ \|g_*\|_\infty\ll_a E\sum_{j\ge0}\min(1,N\kappa^j)
+ \ll_a E\log(2+N),\quad \|g_*\|_{\Lip}\ll_a NE.
+$$
+Thus the correction at zero shifts is $O_a(E\log(2+N))$, and in every
+case $S\ll_a E\log(2+N)$ and $D_1\ll_a NE$ for the resulting $F$.
+The endpoint functional on a unit sample $\delta_{i,n}$ on the nonzero
+diagonal is $O_\alpha(\log(2+|n|))$, regardless of admissibility.
+For admissible data the estimates above yield
+\begin{equation}\label{minbound}
+ |u_i(x)|\ll_a E\min\{N,\log(2+N)/d\}.
+\end{equation}
+In particular
+$$
+ \sum_i\|u_i\|_1\ll_a E\left(\int_0^{1/N}N\,d\delta+
+       \log(2+N)\int_{1/N}^1\frac{d\delta}{\delta}\right)
+ \ll_a E\log^2(2+N).
+$$
+Use \eqref{recover} and $\min(1,t^{-2})\le2/(1+t^2)$ to obtain the pointwise
+bound in \eqref{point}.
+
+\subsection{Smoothness at the seams}
+We show that for finite admissible data the solution defines a smooth
+density on $\R\cup\{\infty\}$ in the coordinates $t$ and $1/t$.
+First, on the closed halves of $C$ the derivatives of $w_m$ of each
+fixed order are $O_j((1+m)^{-2})$, as are all positive order derivatives
+of $x_m$. The derivatives through order $j$ of the branch weights in
+Lemma~\ref{mix} are $O_j((1+m)^{-2}|k|^{-2})$. Hence for $j\ge1$
+$$
+ \|(Ph)^{(j)}\|_\infty\le4^{-j}\|h^{(j)}\|_\infty+C_j\|h\|_{C^{j-1}}.
+$$
+For $h=w^{-1}Hp$, the sum of the supremum norms of $P^n h$ is finite by
+\eqref{gap}. Summing this derivative estimate over $n$ and inducting
+on $j$ shows that $g$ is smooth on each closed half. Thus $F$ is smooth
+on each closed half of $I$, and \eqref{twist} holds for every derivative
+by the same reindexing of the absolutely convergent series for $B$.
+Formula~\eqref{Dpower} gives smoothness of $u=KF$ on compact intervals
+away from the endpoints, separately on the two sides of zero.
+
+At an endpoint consider $v(d)=u_i(s(1-d))$. Two iterations of $u=F+Du$ give
+$$
+ (1-\lambda A)v=G,\quad
+ (Av)(d)=(1+2d)^{-2}v\left(d/(1+2d)\right),\quad
+ \lambda=(\zeta_{\bar i}/\zeta_i)^s ,
+$$
+where $G(d)=(F+DF)_i(s(1-d))$ is smooth up to zero.
+When $\lambda=1$, $G(0)=0$ by the endpoint condition. The expansion
+\begin{equation}\label{mon}
+ (1-\lambda A)d^k=(1-\lambda)d^k+2\lambda(k+2)d^{k+1}+O(d^{k+2})
+\end{equation}
+gives, for every $M\ge2$, a polynomial $Q$ such that
+$R_0=G-(1-\lambda A)Q$ vanishes to order at least $M$.
+If $\lambda=1$ the recursion starts with the coefficient of $d$.
+Boundedness of $v$ and iteration give
+$$
+ v(d)-Q(d)=\sum_{m\ge0}\frac{\lambda^m}{(1+2md)^2}
+ R_0\left(d/(1+2md)\right).
+$$
+Writing $R_0(t)=t^M R_1(t)$ shows that the $j$th derivative of each
+term, $j<M$, is $O_{M,j}(d^{M-j}(1+2md)^{-M-2})$.
+The sum is $O_{M,j}(d^{M-j-1})$, giving one-sided smoothness by taking $M\ge j+2$ for each fixed $j$.
+
+At zero, \eqref{basic} itself is smooth across the interface.
+Each reciprocal argument stays on one side of zero inside $I$, and the
+derivative series are dominated by $O_j(|k|^{-2})$ using the one-sided
+bounds just proved. To check the other two seams, let $u_i^\pm$ denote
+the formal Taylor series from inside $I$ at $\pm1$, and define
+$$
+ J_i^\pm(z)=u_i^\pm(z)+z^{-2}u_{\bar i}^\pm(1/z).
+$$
+These series measure the mismatch in \eqref{recover}.
+From $u=F+Du$ and the jet version of \eqref{twist},
+$J_i^+(z)=\zeta_i^{-1}J_i^-(z-2)$. Using
+$J_i^\pm(z)=z^{-2}J_{\bar i}^\pm(1/z)$ and the reverse shift gives
+$$
+ J_i^+(z)=\frac{\zeta_{\bar i}}{\zeta_i}(2z-3)^{-2}
+ J_i^+\left((z-2)/(2z-3)\right).
+$$
+In $z=1-d$ this is the homogeneous equation in \eqref{mon}.
+Any nonzero leading term gives a nonzero output under $1-\lambda A$,
+even for $\lambda=1$. Thus both mismatch series vanish.
+The assertion at infinity follows from \eqref{recover} at zero.
+
+
+\section{The diagonal functional}\label{theta}
+\subsection{A theta identity}
+Fix $0<\alpha<1$ and use the theta functions defined in the introduction.
+The Jacobi triple product gives nonvanishing on $\HH$.
+The expansion \eqref{thetaformal} follows on extracting $q^\alpha$,
+with real coefficients and $b_0(\alpha)=2^{4\alpha}/\alpha$.
+For $0<y\le1$ both theta functions are $O(y^{-1/2})$ at height $y$ by
+absolute summation. Extracting the coefficient at $y=1/(1+j)$ gives
+$b_j(\alpha)=O_\alpha(1+j)$ initially. Define
+$$
+ F_\alpha(\tau)=\sum_{j\ge0}b_j(\alpha)e^{\pi i(j+\alpha)\tau}.
+$$
+By Poisson summation,
+$\vartheta_2(-1/\tau)=(-i\tau)^{1/2}\vartheta_4(\tau)$ and
+$\vartheta_4(-1/\tau)=(-i\tau)^{1/2}\vartheta_2(\tau)$.
+The powers in \eqref{thetaformal} are compatible with these identities
+by positivity on the imaginary axis. Differentiation now gives
+$$
+ F_\alpha(\tau)+F_{1-\alpha}(-1/\tau)=K_\alpha.
+$$
+Indeed the two derivatives cancel since $(-i\tau)^2/\tau^2=-1$.
+Evaluating at $i$ yields $K_\alpha=K_{1-\alpha}\in\R$.
+
+Define $E_\xi(z)=e^{\pi i\xi\Re z-\pi|\xi|\Im z}$. Subtracting the
+conjugate identity with $\alpha$ and $1-\alpha$ exchanged gives
+\begin{equation}\label{poissoneq}
+ \sum_{n\in\Z}d_n(\alpha)
+ \left(E_{n+\alpha}(\tau)-E_{n+\alpha}(1/\overline\tau)\right)=0 .
+\end{equation}
+This gives a homogeneous expansion in the notation of \cite[(8.5.1)]{Skew}
+with shifts $(\alpha,-\alpha)$ and reversed reciprocal indices.
+The Poisson probability density $P_\tau(t)=\Im\tau/(\pi|t-\tau|^2)$
+has first-arm samples $E_{n+\alpha}(\tau)$. The identity
+$JP_\tau=P_{1/\overline\tau}$ gives the second arm.
+
+\subsection{Pairing with compactified densities}
+Let $\mathcal D_\alpha(c)$ denote the series in \eqref{compat} whenever
+absolutely convergent. We prove that it vanishes on the samples of every
+smooth density on the compactified line. Via the Cayley map
+$\Phi(z)=(z-i)/(z+i)$ write
+$$
+ \Phi_*(f(t)\,dt)=\rho(e^{i\theta})\frac{d\theta}{2\pi}.
+$$
+Convolve $\rho$ with the circle Poisson kernel of radius $r<1$ and write
+$f_r$ for the corresponding density on the line. The smoothed functions
+converge in $C^\infty$ on the circle. Also,
+$$
+ f_r(t)=\int_0^{2\pi}P_{\Phi^{-1}(re^{i\theta})}(t)\rho(e^{i\theta})
+       \frac{d\theta}{2\pi}.
+$$
+This follows by change of variables using $|d\arg\Phi(t)/dt|=2/(1+t^2)$.
+For fixed $r$ the parameters and their images under $z\mapsto1/\bar z$
+stay in compact subsets of $\HH$. Integration of the locally absolutely
+convergent series \eqref{poissoneq} gives $\mathcal D_\alpha(\Sa_a f_r)=0$.
+
+Uniform smoothness in both coordinate charts gives, for each $M\ge0$,
+$$
+ |f_r^{(M)}(t)|+|(Jf_r)^{(M)}(t)|\le C_{M,f}(1+|t|)^{-2-M}.
+$$
+At infinity this follows by differentiating the reciprocal chart formula.
+Thus $f_r\to f$ in $L^1$ and the samples on both arms decay faster than any
+power uniformly in $r$, by integration by parts. The initial polynomial bound
+on $d_n$ permits passage to the limit.
+
+Apply this to finite data with $\obs_\alpha(c)=0$. Section~\ref{end} constructs
+a smooth compactified density for them, so $\ker\obs_\alpha\subseteq
+\ker\mathcal D_\alpha$ on finite data. Since $d_0(\alpha)\ne0$,
+$\mathcal D_\alpha$ is a nonzero scalar multiple of $\obs_\alpha$ there.
+In particular $|d_n(\alpha)|\ll_\alpha\log(2+|n|)$ by the bound for
+\eqref{obstruction}. This argument uses smoothness only after finite-data
+existence has been proved.
+
+\subsection{Passage to weighted data}
+For unequal shifts sum the individual cardinal densities with the prescribed
+coefficients. In the zero-shift case combine the two origin samples into one.
+The series converge absolutely in $L^1$ by \eqref{point}, and each sample
+is a bounded linear functional on $L^1$.
+
+For a nonzero common shift, fix finite data $e$ with $\obs_\alpha(e)=1$.
+For each unit sample define
+$$
+ z_{i,n}=\delta_{i,n}-\obs_\alpha(\delta_{i,n})e .
+$$
+These data are compatible. The bound for their densities needs care because
+the subtracted coefficient can grow. Define $F$ by \eqref{obstruction} for
+each of the two summands separately. The unit input gives supremum norm
+$O_\alpha(\log(2+|n|))$ and Lipschitz norm $O_\alpha(2+|n|)$.
+The correction is a fixed function times $O_\alpha(\log(2+|n|))$.
+Thus their difference has the same two bounds. Using its zero endpoint
+sum in \eqref{endexp} and integrating as in \eqref{minbound}, the density
+for $z_{i,n}$ has $L^1$ norm $O_\alpha(\log^2(2+|n|))$.
+If \eqref{compat} holds, then $\sum_{i,n}c_{i,n}z_{i,n}=c$, and the series
+of densities converges absolutely in $L^1$.
+
+For necessity on this diagonal, the estimates preceding \eqref{minbound}
+give $\sum_{j\ge0}\|L^jHp\|_\infty\ll_\alpha\log(2+|n|)$ for a unit
+sample. For the weighted data \eqref{obstruction} therefore defines a
+continuous functional and the series for $g_*$ converges uniformly on
+each half, with the same limit as in \eqref{gstar}. The resulting $F$
+is continuous on each closed half and satisfies \eqref{twist}.
+In \eqref{enderr}, replacing the Lipschitz estimate by the modulus of
+continuity at distance $d$ gives an error $o(1/d)$. Thus
+$d(KF)_i(x)$ tends at each end to $\xi_s\obs_\alpha(c)/2$.
+An integrable solution forces $\obs_\alpha(c)=0$, which by density of
+finite sequences is equivalent to \eqref{compat}. This completes the proof
+of Theorem~\ref{thrange}.
+
+\subsection{Nonvanishing for rational and transcendental shifts}\label{arith}
+\begin{proposition}\label{arithprop}
+If $d_n(\alpha)=0$ for any $n\in\Z$ and $0<\alpha<1$, then $8\alpha$
+is an irrational algebraic integer. In particular no coefficient vanishes
+for rational or transcendental $\alpha$.
+\end{proposition}
+\begin{proof}
+Define the series
+$$
+ A=\sum_{m\ge0}q^{m(m+1)},\quad B=\sum_{j\in\Z}q^{j^2},\quad
+ C=\sum_{m\ge0}q^{m(m+1)/2}.
+$$
+Then $AB=C^2$. Indeed, counting signed odd integers $r,s$ with
+$r^2+s^2=8n+2$ gives four times $[q^n]C^2$. The substitution
+$((r+s)/2,(r-s)/2)$ gives all representations of $4n+1$ by two squares.
+Exactly one coordinate is odd. Placing it first and making it positive
+divides the count by four and leaves the coefficient of $AB$.
+
+Since $A(-q)=A(q)$, \eqref{thetaformal} gives, with $\beta=8\alpha$,
+$$
+ (-1)^n 2^{-4\alpha}(n+\alpha)b_n(\alpha)
+ =g_n(\beta):=[q^n] B^4(C/B)^\beta,\quad n\ge0 .
+$$
+Here $C/B$ has integer coefficients and begins $1-q+O(q^2)$.
+The binomial expansion through order $n$ shows that
+$(-1)^n n!g_n(\beta)$ is a monic integer polynomial of degree $n$.
+Indeed the highest power comes only from $(C/B-1)^n$.
+A rational zero must be an integer. For $\beta=1,\ldots,7$ the generating
+functions in order are
+$$
+ B^3C,\quad AB^3,\quad BC^3,\quad C^4,\quad AC^3,\quad A^3B,\quad A^3C .
+$$
+Every coefficient in each is positive. For the first use Legendre's
+three-square theorem. An excluded integer $4^j(8k+7)$ becomes representable
+on subtracting $1$ if $j=0$, or $3$ if $j>0$, both triangular numbers.
+For the second, subtract $2$ from any excluded integer.
+For the next three use the representation of every nonnegative integer by
+three triangular numbers, obtained by applying the three-square theorem
+to $8n+3$. For the last two first subtract $0$ or $1$ to make the remainder
+even, then use three doubled triangular numbers. Negative indices follow
+by replacing $\alpha$ by $1-\alpha$ in \eqref{cn}.
+\end{proof}
+
+\section{Finite changes in a lattice cross}\label{edits}
+Let the original parameters be $\alpha(\Z+a_1)$ on the first arm and
+$\beta(\Z+a_2)$ on the second, with $\alpha,\beta>0$ and samples taken at
+$\pi$ times these parameters. Make finitely many deletions and additions
+on the axes. We consider the space of $L^1$ densities vanishing at all
+remaining and added samples. Equivalently, the associated measures on the
+hyperbola have zero Fourier transform at the prescribed points.
+The substitution $t'=\alpha t$ gives spacings $1,\gamma=\alpha\beta$,
+and rescales the additional coordinates by $1/\alpha,\alpha$ respectively.
+
+\begin{theorem}\label{finite}
+If $\gamma<1$, the vanishing space is zero. If $\gamma>1$, it is infinite dimensional.
+If $\gamma=1$, its dimension is the nullity of the matrix below.
+In particular, in the critical case $\gamma=1$, with $d\ge1$ deletions and no additions, the dimension
+is $d$ for unequal shifts, $d$ for zero shifts counting the origin only
+once, and $d-1$ for equal nonzero rational or transcendental shifts.
+\end{theorem}
+\begin{proof}
+In the critical case take the final set difference with the original cross.
+Let $D$ be the deleted points, $A$ the added points. Consider data supported
+on $D$, duplicating a deleted common origin in both sequences with the same
+value. Impose the condition of Theorem~\ref{thrange} and take a basis of
+this finite-dimensional data space. Let $f_j$ be its densities. Form
+$$
+ \mathcal M_{\lambda j}=\U f_j(\pi\lambda_1,\pi\lambda_2),\quad\lambda\in A .
+$$
+Uniqueness and existence on the original cross identify the vanishing space
+with $\ker\mathcal M$. Proposition~\ref{arithprop} gives the last assertion
+when $A$ is empty. At every other common nonzero shift, \eqref{cn} still
+determines the rank of the one compatibility row.
+
+For $\gamma>1$ a further scaling makes both tail spacings $\sqrt\gamma>1$.
+The nonuniqueness assertion follows directly from Radchenko and Ramos
+\cite[Theorem~4]{RR}, conjugating the density to match the sign convention.
+In fact their result still gives a nonzero density after any further finite
+addition of samples. If the space were finite dimensional, Fourier uniqueness
+would allow us to choose finitely many first-arm evaluations killing the
+whole space, reducing its dimension by at least one at each step.
+This proves the infinite-dimensional assertion as a consequence of their theorem.
+
+Suppose $0<\gamma<1$. Additional samples can be omitted.
+With $J_\gamma f(t)=\gamma t^{-2}f(\gamma/t)$, write
+$u=(f,-J_\gamma f)|_I$. Since the full original data have finite support,
+$p$ is a finite exponential sum in each component. Periodization gives
+$$
+ u=p+T_\gamma u,\quad
+ (T_\gamma u)_i(x)=\sum_{k\ne0}\frac{\gamma\zeta_i^k}{(x+2k)^2}
+ u_{\bar i}\left(\frac{\gamma}{x+2k}\right).
+$$
+Here the two components of $u$ describe overlapping parts of the density.
+We use periodization only in the forward direction. Each noncentral term
+is determined by $u$ since $|\gamma/(x+2k)|<\gamma$ on $I$ for $k\ne0$.
+The operator $T_\gamma$ is an $L^1$ contraction by disjointness of the branch images.
+With phases removed, the positive operator acting on equal components satisfies
+$$
+ T_{\gamma,0}w=\sum_{k\ne0}
+ \frac{\gamma}{(x+2k)^2-\gamma^2}\le\gamma w .
+$$
+Moreover $T_{\gamma,0}w$ is bounded on $I$. Hence
+$\|T_{\gamma,0}^j1\|_\infty\ll_\gamma\gamma^{j-1}$ for $j\ge1$.
+Density and contraction imply $T_\gamma^j h\to0$ in $L^1$ for every $h$.
+
+On pairs in the disk algebra $T_\gamma$ is compact, since all evaluation
+points have modulus at most $\gamma$ on the closed unit disk and the weights
+are absolutely summable uniformly there. The $L^1$ decay and the identity
+theorem exclude a nonzero fixed vector. The Fredholm alternative therefore
+gives a disk algebra solution, whose restriction equals $u$ by uniqueness.
+The equation extends $u$ holomorphically to $|\Re z|<1$, with normal
+convergence since $|\gamma/(z+2k)|\le\gamma$ there.
+On the overlap $\gamma<|x|<1$ the definitions give
+$u_i(x)=-\gamma x^{-2}u_{\bar i}(\gamma/x)$. This continues to the connected
+domain $|z|>\gamma$, $|\Re z|<1$. In particular $u_i(iy)=O_{\gamma,u}(|y|^{-2})$
+as $|y|\to\infty$, while $T_\gamma u(iy)=O_{\gamma,u}(|y|^{-1})$ by summing
+$(4k^2+y^2)^{-1}$. Each $p_i(iy)$ therefore tends to zero at both ends. A positive exponent
+would make the term with largest exponent dominate as $y\to+\infty$, and
+a negative exponent gives the same contradiction at $-\infty$. The remaining
+constant must vanish. Thus $p=0$, so $u=0$ by the $L^1$ decay of the powers.
+The first component gives $f=0$ on $I$, and the second gives $f=0$ on
+$|t|>\gamma$. These regions cover the line.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\medskip
+\noindent\textbf{AI disclosure.} Codex assisted in developing, checking and writing
+the arguments in this research draft. The author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{HFS} A. Bakan, H. Hedenmalm, A. Montes-Rodr\'iguez, D. Radchenko and
+M. Viazovska, Hyperbolic Fourier series, arXiv: 2110.00148v3.
+
+\vspace{-0.3cm}
+\bibitem{Five} A. Bakan, H. Hedenmalm, A. Montes-Rodr\'iguez, D. Radchenko and
+M. Viazovska, Hyperbolic Fourier series and the Klein--Gordon equation,
+arXiv: 2401.06871v1.
+
+\vspace{-0.3cm}
+\bibitem{Skew} H. Hedenmalm, Skewed hyperbolic Fourier series, arXiv: 2612.20064v1.
+
+\vspace{-0.3cm}
+\bibitem{HM} H. Hedenmalm and A. Montes-Rodr\'iguez, Heisenberg uniqueness pairs
+and the Klein--Gordon equation, Ann. of Math. (2) {\bf 173} (2011), 1507--1527.
+
+\vspace{-0.3cm}
+\bibitem{HM3} H. Hedenmalm and A. Montes-Rodr\'iguez, Hyperbolic Fourier series
+and the Klein--Gordon equation, arXiv: 2401.06871v3.
+
+\vspace{-0.3cm}
+\bibitem{RR} D. Radchenko and J. P. G. Ramos, Perturbed lattice crosses and
+Heisenberg uniqueness pairs, arXiv: 2410.04557v2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,16 @@
+# Interpolation on displaced critical lattice crosses for the Klein–Gordon equation
+
+> For shifted critical Klein–Gordon sampling, the weighted interpolation range has one compatibility condition for equal shifts and no condition for unequal shifts.
+
+Ziming Wang · Preprint · 28 Dec 2026
+
+## Paper
+
+- [Paper website](https://wzm924.github.io/displaced-critical-lattice-crosses-klein-gordon/)
+- [Full text PDF](https://wzm924.github.io/displaced-critical-lattice-crosses-klein-gordon/main.pdf)
+- [LaTeX source](https://wzm924.github.io/displaced-critical-lattice-crosses-klein-gordon/main.tex)
+- [BibTeX](https://wzm924.github.io/displaced-critical-lattice-crosses-klein-gordon/citation.bib)
+- [Citation file](https://wzm924.github.io/displaced-critical-lattice-crosses-klein-gordon/CITATION.cff)
+- [DOI 10.5281/zenodo.25705972](https://doi.org/10.5281/zenodo.25705972)
+- [Research summary](https://wzm924.github.io/displaced-critical-lattice-crosses-klein-gordon/paper.md)
+- [Repository](https://github.com/wzm924/displaced-critical-lattice-crosses-klein-gordon)
